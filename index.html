@@ -3,680 +3,850 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Edrees Hashem — portfolio, skills and projects." />
-  <title>Edrees Hashem — Portfolio</title>
-
-
+  <meta name="description" content="Edrees Hashem. Computer engineer and cybersecurity master's student. Projects, studies and plans." />
+  <meta name="theme-color" content="#0a0f1a" />
+  <title>Edrees Hashem | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    // Set the theme before the page paints, so it does not flash
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
 
   <style>
     :root{
-      
-      --bg0:#070b12;
-      --bg1:#0b1220;
-      --panel:rgba(255,255,255,.06);
-      --panel2:rgba(255,255,255,.09);
-      --border:rgba(255,255,255,.12);
-      --text:#e9eefb;
-      --muted:#aab6d3;
-      --brand:#6fd3ff;
-      --brand2:#7c5cff;
-      --shadow:0 28px 70px rgba(0,0,0,.45);
-      --radius:22px;
-      --max:1100px;
-      --serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      --bg:#0a0f1a;
+      --bg2:#0e1524;
+      --card:#121a2b;
+      --card2:#172136;
+      --line:rgba(255,255,255,.09);
+      --line2:rgba(255,255,255,.16);
+      --text:#eaf0fb;
+      --muted:#9aa7c2;
+      --accent:#4fe3c1;
+      --accent2:#8b7bff;
+      --accent3:#5ab8ff;
+      --ok:#4fe3c1;
+      --live:#5ab8ff;
+      --prog:#ffc857;
+      --plan:#b9a6ff;
+      --shadow:0 24px 60px rgba(0,0,0,.42);
+      --radius:20px;
+      --max:1120px;
+      --sans:"Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
-
     [data-theme="light"]{
-      --bg0:#f4f7ff;
-      --bg1:#ffffff;
-      --panel:rgba(15,23,42,.05);
-      --panel2:rgba(15,23,42,.07);
-      --border:rgba(15,23,42,.12);
-      --text:#0d1425;
-      --muted:#3a4663;
-      --brand:#006dff;
-      --brand2:#13b7a6;
-      --shadow:0 22px 60px rgba(10,25,60,.12);
+      --bg:#f5f7fc;
+      --bg2:#eef2fa;
+      --card:#ffffff;
+      --card2:#f3f6fd;
+      --line:rgba(16,24,48,.10);
+      --line2:rgba(16,24,48,.20);
+      --text:#101830;
+      --muted:#50607f;
+      --accent:#0a9c7d;
+      --accent2:#5b46e6;
+      --accent3:#0b74d6;
+      --ok:#0a8f72;
+      --live:#0b74d6;
+      --prog:#a86a00;
+      --plan:#5b46e6;
+      --shadow:0 18px 44px rgba(20,35,80,.10);
     }
 
     *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
+    html{scroll-behavior:smooth; scroll-padding-top:84px}
     body{
       margin:0;
       font-family:var(--sans);
       color:var(--text);
-      background:
-        radial-gradient(1200px 650px at 10% -10%, color-mix(in oklab, var(--brand) 18%, transparent), transparent 60%),
-        radial-gradient(1200px 650px at 90% 0%, color-mix(in oklab, var(--brand2) 18%, transparent), transparent 60%),
-        radial-gradient(900px 500px at 50% 110%, rgba(0,0,0,.35), transparent 55%),
-        linear-gradient(180deg, var(--bg0), var(--bg1));
+      background:var(--bg);
       line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+      overflow-x:hidden;
     }
-
     a{color:inherit}
+    img{max-width:100%; display:block}
+    h1,h2,h3,p{margin:0}
+    ::selection{background:color-mix(in oklab, var(--accent) 40%, transparent)}
+    :focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:8px}
 
-    .wrap{max-width:var(--max); margin:0 auto; padding:22px}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 22px}
 
-    /* Top nav */
+    /* Background decoration */
+    .bgfx{position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden}
+    .bgfx .grid{
+      position:absolute; inset:0;
+      background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size:44px 44px;
+      -webkit-mask-image:radial-gradient(900px 600px at 50% 0%, #000 0%, transparent 75%);
+              mask-image:radial-gradient(900px 600px at 50% 0%, #000 0%, transparent 75%);
+      opacity:.7;
+    }
+    .blob{position:absolute; width:520px; height:520px; border-radius:50%; filter:blur(90px); opacity:.22}
+    .blob.a{background:var(--accent); top:-180px; left:-120px; animation:drift 22s ease-in-out infinite alternate}
+    .blob.b{background:var(--accent2); top:-120px; right:-160px; animation:drift 26s ease-in-out infinite alternate-reverse}
+    [data-theme="light"] .blob{opacity:.16}
+    @keyframes drift{from{transform:translate(0,0)} to{transform:translate(60px,70px)}}
+
+    /* Header */
     header{
       position:sticky; top:0; z-index:50;
-      background: color-mix(in oklab, var(--bg0) 70%, transparent);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      background:color-mix(in oklab, var(--bg) 78%, transparent);
+      -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--line);
     }
     .topbar{
-      max-width:var(--max);
-      margin:0 auto;
-      padding:14px 22px;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
+      max-width:var(--max); margin:0 auto; padding:10px 22px;
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
     }
+    .brand{display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:700; white-space:nowrap}
+    .brand .mark{
+      width:34px; height:34px; border-radius:10px; display:grid; place-items:center;
+      font-family:var(--mono); font-size:13px; font-weight:500; color:#06121a;
+      background:linear-gradient(135deg, var(--accent), var(--accent3));
+    }
+    nav{display:flex; align-items:center; gap:4px; overflow-x:auto; scrollbar-width:none}
+    nav::-webkit-scrollbar{display:none}
+    nav a{
+      text-decoration:none; font-size:14px; font-weight:500; color:var(--muted);
+      padding:12px 12px; border-radius:10px; white-space:nowrap;
+      transition:color .15s ease, background .15s ease;
+    }
+    nav a:hover{color:var(--text)}
+    nav a.active{color:var(--text); background:color-mix(in oklab, var(--accent) 14%, transparent)}
+    .themeBtn{
+      flex:none; width:44px; height:44px; border-radius:12px; cursor:pointer;
+      border:1px solid var(--line2); background:var(--card); color:var(--text);
+      display:grid; place-items:center; transition:transform .15s ease, border-color .15s ease;
+    }
+    .themeBtn:hover{transform:translateY(-1px); border-color:var(--accent)}
+    .themeBtn svg{width:18px; height:18px}
+    .themeBtn .sun{display:none}
+    [data-theme="light"] .themeBtn .sun{display:block}
+    [data-theme="light"] .themeBtn .moon{display:none}
 
-    .pillbar{display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:flex-end}
-
-    .pill{
-      text-decoration:none;
-      font-size:13px;
-      padding:9px 14px;
-      border-radius:999px;
-      border:1px solid var(--border);
-      background: color-mix(in oklab, var(--panel) 70%, transparent);
-      color:var(--muted);
-      transition: transform .15s ease, background .15s ease, color .15s ease;
-    }
-    .pill:hover{transform: translateY(-1px); color:var(--text); background: color-mix(in oklab, var(--panel2) 70%, transparent)}
-    .pill.active{color:var(--text); border-color: color-mix(in oklab, var(--brand) 55%, var(--border));
-      background: linear-gradient(135deg, color-mix(in oklab, var(--brand) 22%, var(--panel2)), color-mix(in oklab, var(--brand2) 18%, var(--panel2)));
-    }
-
-    .brand{
-      display:flex; align-items:center; gap:12px;
-      text-decoration:none;
-      min-width: 210px;
-    }
-    .mark{
-      width:38px; height:38px; border-radius:14px;
-      background: linear-gradient(135deg, var(--brand), var(--brand2));
-      box-shadow: var(--shadow);
-    }
-    .brand strong{display:block; font-size:14px; letter-spacing:.3px}
-    .brand span{display:block; font-size:12px; color:var(--muted)}
-
+    /* Buttons and chips */
     .btn{
-      appearance:none;
-      border:1px solid var(--border);
-      background: color-mix(in oklab, var(--panel) 70%, transparent);
-      color:var(--text);
-      padding:9px 12px;
-      border-radius:14px;
-      cursor:pointer;
-      font-weight:600;
-      font-size:13px;
-      display:inline-flex; align-items:center; gap:8px;
-      transition: transform .15s ease, background .15s ease;
+      display:inline-flex; align-items:center; gap:8px; min-height:46px;
+      padding:0 18px; border-radius:14px; text-decoration:none; cursor:pointer;
+      font:600 15px var(--sans); color:var(--text);
+      border:1px solid var(--line2); background:var(--card);
+      transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease;
     }
-    .btn:hover{transform: translateY(-1px); background: color-mix(in oklab, var(--panel2) 70%, transparent)}
+    .btn:hover{transform:translateY(-2px); border-color:var(--accent)}
     .btn.primary{
-      border-color: color-mix(in oklab, var(--brand) 55%, var(--border));
-      background: linear-gradient(135deg, color-mix(in oklab, var(--brand) 25%, var(--panel2)), color-mix(in oklab, var(--brand2) 18%, var(--panel2)));
+      color:#06121a; border-color:transparent;
+      background:linear-gradient(135deg, var(--accent), var(--accent3));
+      box-shadow:0 10px 30px color-mix(in oklab, var(--accent) 30%, transparent);
+    }
+    [data-theme="light"] .btn.primary{color:#fff}
+    .btn svg{width:18px; height:18px}
+
+    .status{
+      display:inline-flex; align-items:center; gap:7px;
+      font:500 12px var(--mono); letter-spacing:.02em;
+      padding:5px 10px; border-radius:999px; white-space:nowrap;
+      color:var(--c); background:color-mix(in oklab, var(--c) 13%, transparent);
+      border:1px solid color-mix(in oklab, var(--c) 35%, transparent);
+    }
+    .status::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--c)}
+    .status.done{--c:var(--ok)}
+    .status.live{--c:var(--live)}
+    .status.prog{--c:var(--prog)}
+    .status.plan{--c:var(--plan)}
+    .status.prog::before{animation:pulse 1.8s ease-in-out infinite}
+    @keyframes pulse{0%,100%{opacity:1} 50%{opacity:.25}}
+
+    .tags{display:flex; flex-wrap:wrap; gap:7px}
+    .tag{
+      font:400 12px var(--mono); color:var(--muted);
+      padding:4px 9px; border-radius:8px; border:1px solid var(--line); background:var(--card2);
     }
 
     /* Hero */
-    .hero{padding:22px 0 6px}
-    .heroCard{
-      border:1px solid var(--border);
-      border-radius: calc(var(--radius) + 6px);
-      background: color-mix(in oklab, var(--panel) 60%, transparent);
-      box-shadow: var(--shadow);
-      overflow:hidden;
+    .hero{padding:64px 0 40px}
+    .heroGrid{display:grid; grid-template-columns:1.15fr .85fr; gap:44px; align-items:center}
+    .hello{
+      display:inline-flex; align-items:center; gap:9px; margin-bottom:18px;
+      font:500 13px var(--mono); color:var(--accent);
+      padding:7px 12px; border-radius:999px;
+      border:1px solid color-mix(in oklab, var(--accent) 35%, transparent);
+      background:color-mix(in oklab, var(--accent) 10%, transparent);
     }
-    .heroInner{display:grid; grid-template-columns: 1.2fr .8fr; gap:10px; padding:26px}
+    .hello i{width:8px; height:8px; border-radius:50%; background:var(--accent); animation:pulse 1.8s ease-in-out infinite}
+    h1{font-size:clamp(42px, 7vw, 76px); line-height:1.02; letter-spacing:-.035em; font-weight:700}
+    h1 .grad{
+      background:linear-gradient(100deg, var(--accent), var(--accent3) 50%, var(--accent2));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .lead{margin-top:18px; font-size:18px; color:var(--muted); max-width:54ch}
+    .lead b{color:var(--text); font-weight:600}
+    .cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:26px}
 
-    .kicker{font-size:12px; letter-spacing:.22em; text-transform:uppercase; color: color-mix(in oklab, var(--brand) 55%, var(--muted)); margin:0 0 10px}
-    h1{
-      font-family:var(--serif);
-      margin:0 0 10px;
-      font-size:56px;
-      line-height:1.0;
-      letter-spacing:-.02em;
+    .heroSide{position:relative; display:grid; gap:16px; justify-items:center}
+    .photo{
+      width:min(270px, 70%); aspect-ratio:1; border-radius:28px; overflow:hidden; position:relative;
+      border:1px solid var(--line2); box-shadow:var(--shadow);
+      transform:rotate(2deg); transition:transform .3s ease;
     }
-    .role{font-size:12px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); margin:0 0 16px}
-    .lead{margin:0; color:var(--muted); max-width:56ch}
+    .photo:hover{transform:rotate(0deg) scale(1.02)}
+    .photo img{width:100%; height:100%; object-fit:cover}
+    .photo::after{
+      content:""; position:absolute; inset:0; border-radius:inherit;
+      box-shadow:inset 0 0 0 2px color-mix(in oklab, var(--accent) 45%, transparent);
+    }
+    .term{
+      width:100%; max-width:400px; border-radius:16px; overflow:hidden;
+      background:#0b111d; border:1px solid rgba(255,255,255,.12); box-shadow:var(--shadow);
+      margin-top:-34px; position:relative; z-index:2; transform:rotate(-1.2deg);
+    }
+    .termBar{display:flex; align-items:center; gap:7px; padding:10px 12px; background:#131b2c; border-bottom:1px solid rgba(255,255,255,.08)}
+    .termBar i{width:10px; height:10px; border-radius:50%; background:#ff6b6b}
+    .termBar i:nth-child(2){background:#ffc857}
+    .termBar i:nth-child(3){background:#4fe3c1}
+    .termBar span{margin-left:8px; font:400 12px var(--mono); color:#7f8db0}
+    .termBody{padding:14px 16px 16px; font:400 13px/1.75 var(--mono); color:#d7e1f5; min-height:178px; white-space:pre-wrap}
+    .termBody .p{color:#4fe3c1}
+    .termBody .o{color:#9fb0d3}
+    .cursor{display:inline-block; width:8px; height:15px; background:#4fe3c1; vertical-align:-2px; animation:blink 1s steps(1) infinite}
+    @keyframes blink{50%{opacity:0}}
 
-    .ctaRow{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
+    .facts{display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; margin-top:52px}
+    .fact{padding:18px; border-radius:var(--radius); background:var(--card); border:1px solid var(--line)}
+    .fact strong{display:block; font-size:28px; letter-spacing:-.02em; line-height:1.1}
+    .fact span{display:block; margin-top:6px; font-size:13.5px; color:var(--muted); line-height:1.4}
 
-    .avatarWrap{
-      display:flex; align-items:flex-end; justify-content:center;
-      padding:18px 18px 0;
-      background:
-        radial-gradient(520px 420px at 50% 35%, color-mix(in oklab, var(--brand) 15%, transparent), transparent 60%),
-        radial-gradient(520px 420px at 70% 40%, color-mix(in oklab, var(--brand2) 14%, transparent), transparent 60%),
-        color-mix(in oklab, var(--panel2) 55%, transparent);
-      border-radius: calc(var(--radius) + 6px);
-      border:1px solid var(--border);
-    }
+    /* Sections */
+    section{padding:56px 0}
+    .eyebrow{font:500 13px var(--mono); color:var(--accent); margin-bottom:8px}
+    h2{font-size:clamp(30px, 4.4vw, 44px); letter-spacing:-.03em; line-height:1.1; font-weight:700}
+    .sub{margin-top:10px; color:var(--muted); max-width:62ch; font-size:16.5px}
+    .head{margin-bottom:28px}
 
-    .avatar{
-      width:min(320px, 100%);
-      aspect-ratio: 3/4;
-      border-radius: 26px 26px 0 0;
-      background:
-        linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02)),
-        url('EdreesCVBILD.png') center top / cover no-repeat;
-      border:1px solid var(--border);
-      position:relative;
-      overflow:hidden;
+    .card{
+      position:relative; padding:24px; border-radius:var(--radius);
+      background:var(--card); border:1px solid var(--line);
+      transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease;
     }
-    .avatar:before{
-      content:"";
-      position:absolute;
-      inset:0;
-      background: linear-gradient(180deg, rgba(7,11,18,.04), rgba(7,11,18,.18));
-    }
+    .card:hover{transform:translateY(-4px); border-color:var(--line2); box-shadow:var(--shadow)}
+    .card h3{font-size:20px; letter-spacing:-.01em; line-height:1.25}
+    .card p{color:var(--muted); font-size:15px}
+    .card ul{margin:0; padding-left:18px; color:var(--muted); font-size:15px}
+    .card li{margin:5px 0}
+    .card li::marker{color:var(--accent)}
 
-    .socialRow{display:flex; gap:12px; margin-top:18px; flex-wrap:wrap}
-    .iconBtn{
-      width:46px; height:46px;
-      border-radius:999px;
-      border:1px solid var(--border);
-      background: linear-gradient(135deg, color-mix(in oklab, var(--brand) 18%, var(--panel2)), color-mix(in oklab, var(--brand2) 14%, var(--panel2)));
-      display:inline-flex; align-items:center; justify-content:center;
-      text-decoration:none;
-      box-shadow: 0 18px 40px rgba(0,0,0,.18);
+    /* Now */
+    .nowGrid{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+    .cardTop{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:10px}
+    .courses{display:grid; gap:8px; margin-top:16px}
+    .course{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:10px 12px; border-radius:12px; background:var(--card2); border:1px solid var(--line);
+      font-size:14.5px;
     }
-    .iconBtn svg{width:18px; height:18px; opacity:.95}
-
-    /* Section shared */
-    section{padding:18px 0}
-    .title{
-      margin:0 0 4px;
-      font-family:var(--serif);
-      font-size:42px;
-      letter-spacing:-.02em;
+    .course small{font:400 12px var(--mono); color:var(--muted); white-space:nowrap}
+    .phases{display:grid; gap:7px; margin-top:16px}
+    .phase{display:grid; grid-template-columns:26px 1fr auto; gap:10px; align-items:center; font-size:14.5px}
+    .phase .n{
+      width:26px; height:26px; border-radius:8px; display:grid; place-items:center;
+      font:500 12px var(--mono); color:var(--muted); background:var(--card2); border:1px solid var(--line);
     }
-    .subtitle{margin:0 0 18px; font-size:12px; letter-spacing:.24em; text-transform:uppercase; color: color-mix(in oklab, var(--brand) 52%, var(--muted))}
-
-    /* Skills */
-    .skillsShell{
-      border:1px solid var(--border);
-      background: color-mix(in oklab, var(--panel) 62%, transparent);
-      border-radius: calc(var(--radius) + 8px);
-      box-shadow: var(--shadow);
-      padding:26px;
-    }
-
-    .skillsGrid{
-      display:grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap:18px;
-      align-items:stretch;
-    }
-
-    .bubble{
-      border-radius:999px;
-      border:1px solid var(--border);
-      background:
-        radial-gradient(320px 220px at 40% 35%, color-mix(in oklab, var(--brand) 12%, transparent), transparent 60%),
-        radial-gradient(320px 220px at 70% 60%, color-mix(in oklab, var(--brand2) 10%, transparent), transparent 60%),
-        color-mix(in oklab, var(--panel2) 60%, transparent);
-      min-height: 250px;
-      padding:22px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      position:relative;
-      overflow:hidden;
-      cursor:pointer;
-      transition: transform .18s ease, border-color .18s ease;
-      user-select:none;
-    }
-    .bubble:hover{transform: translateY(-2px); border-color: color-mix(in oklab, var(--brand) 45%, var(--border))}
-    .bubble .cap{position:absolute; left:22px; top:18px; font-size:11px; letter-spacing:.22em; text-transform:uppercase; color: color-mix(in oklab, var(--brand) 50%, var(--muted))}
-    .bubble h3{margin:0; font-size:18px; max-width: 22ch; text-align:center}
-
-    .skillCard{
-      border-radius: calc(var(--radius) + 10px);
-      border:1px solid var(--border);
-      background:
-        radial-gradient(480px 260px at 20% 0%, color-mix(in oklab, var(--brand) 14%, transparent), transparent 60%),
-        color-mix(in oklab, var(--panel2) 70%, transparent);
-      min-height: 250px;
-      padding:22px;
-      box-shadow: 0 24px 60px rgba(0,0,0,.30);
-    }
-    .skillCard .cap{font-size:11px; letter-spacing:.22em; text-transform:uppercase; color: color-mix(in oklab, var(--brand) 50%, var(--muted)); margin:0 0 10px}
-    .skillCard h3{margin:0 0 10px; font-size:18px}
-    .skillCard ul{margin:0; padding-left:18px; color:var(--muted)}
-    .skillCard li{margin:7px 0}
+    .phase.on .n{color:#06121a; background:var(--prog); border-color:transparent}
+    .phase.on{font-weight:600}
+    .phase small{font:400 12px var(--mono); color:var(--muted); white-space:nowrap}
 
     /* Projects */
-    .projShell{
-      border:1px solid var(--border);
-      background: color-mix(in oklab, var(--panel) 62%, transparent);
-      border-radius: calc(var(--radius) + 8px);
-      box-shadow: var(--shadow);
-      padding:26px;
+    .projGrid{display:grid; grid-template-columns:repeat(6, 1fr); gap:18px}
+    .proj{grid-column:span 2; display:flex; flex-direction:column; gap:14px; overflow:hidden}
+    .proj.big{grid-column:span 3}
+    .proj::before{
+      content:""; position:absolute; left:0; top:0; right:0; height:3px;
+      background:linear-gradient(90deg, var(--g1), var(--g2)); opacity:.9;
     }
+    .proj .kind{font:400 12px var(--mono); color:var(--muted)}
+    .proj .tags{margin-top:auto}
+    .plink{
+      display:inline-flex; align-items:center; gap:6px; min-height:44px; align-self:flex-start;
+      font-weight:600; font-size:15px; color:var(--accent); text-decoration:none;
+    }
+    .plink:hover{text-decoration:underline}
+    .plink svg{width:16px; height:16px}
+    .num{font-weight:700; color:var(--text)}
 
-    .tabs{
-      display:inline-flex;
-      border:1px solid var(--border);
-      background: color-mix(in oklab, var(--panel2) 55%, transparent);
-      border-radius:999px;
-      padding:6px;
-      gap:6px;
-      margin-bottom:18px;
+    /* Plans */
+    .note{
+      display:flex; gap:12px; align-items:flex-start; padding:14px 16px; margin-bottom:22px;
+      border-radius:14px; font-size:15px; color:var(--muted);
+      border:1px dashed color-mix(in oklab, var(--plan) 55%, transparent);
+      background:color-mix(in oklab, var(--plan) 8%, transparent);
     }
-    .tab{
-      border:0;
-      background:transparent;
-      color:var(--muted);
-      padding:10px 16px;
-      border-radius:999px;
-      font-weight:700;
-      cursor:pointer;
-      font-size:13px;
+    .note b{color:var(--text)}
+    .note .status{flex:none; margin-top:1px}
+    .planGrid{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+    .plan{display:grid; grid-template-columns:44px 1fr; gap:14px; padding:18px}
+    .plan .no{
+      width:44px; height:44px; border-radius:12px; display:grid; place-items:center;
+      font:500 15px var(--mono); color:var(--plan);
+      background:color-mix(in oklab, var(--plan) 12%, transparent);
+      border:1px solid color-mix(in oklab, var(--plan) 30%, transparent);
     }
-    .tab.active{
-      color:var(--text);
-      background: linear-gradient(135deg, color-mix(in oklab, var(--brand) 22%, transparent), color-mix(in oklab, var(--brand2) 18%, transparent));
-    }
+    .plan h3{font-size:17px}
+    .plan p{font-size:14.5px; margin-top:4px}
+    .plan .meta{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px}
+    .plan .when{font:400 12px var(--mono); color:var(--muted)}
+    .plan.main{grid-column:1 / -1; border-color:color-mix(in oklab, var(--plan) 45%, transparent)}
 
-    .projGrid{display:grid; grid-template-columns: 1fr 1fr; gap:16px}
-    .proj{
-      border-radius: calc(var(--radius) + 10px);
-      border:1px solid var(--border);
-      background: color-mix(in oklab, var(--panel2) 72%, transparent);
-      padding:22px;
-      box-shadow: 0 22px 60px rgba(0,0,0,.22);
+    /* Background */
+    .bgGrid{display:grid; grid-template-columns:1fr 1fr; gap:36px}
+    .colTitle{font-size:20px; margin-bottom:18px}
+    .tl{position:relative; display:grid; gap:20px; padding-left:22px}
+    .tl::before{content:""; position:absolute; left:4px; top:8px; bottom:8px; width:2px; background:var(--line2)}
+    .tlItem{position:relative}
+    .tlItem::before{
+      content:""; position:absolute; left:-22px; top:7px; width:10px; height:10px; border-radius:50%;
+      background:var(--bg); border:2px solid var(--accent);
     }
-    .proj .k{font-size:11px; letter-spacing:.22em; text-transform:uppercase; color: color-mix(in oklab, var(--brand) 50%, var(--muted)); margin:0 0 8px}
-    .proj h3{margin:0 0 8px; font-size:18px}
-    .proj p{margin:0 0 14px; color:var(--muted); font-size:13px}
+    .tlItem h3{font-size:17px; line-height:1.3}
+    .tlItem .where{font-size:14.5px; color:var(--muted)}
+    .tlItem .when{font:400 12px var(--mono); color:var(--accent); margin-bottom:2px}
+    .tlItem p.d{font-size:14.5px; color:var(--muted); margin-top:6px}
 
-    .tags{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px}
-    .tag{
-      font-size:12px;
-      padding:7px 10px;
-      border-radius:999px;
-      border:1px solid var(--border);
-      color:var(--muted);
-      background: color-mix(in oklab, var(--panel) 70%, transparent);
-    }
-
-    .bullets{margin:0; padding-left:18px; color:var(--muted); font-size:13px}
-    .bullets li{margin:7px 0}
-
-    .projActions{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+    /* Skills */
+    .skillGrid{display:grid; grid-template-columns:repeat(3, 1fr); gap:14px}
+    .skill h3{font-size:16px; margin-bottom:12px}
+    .skill.learn{border-style:dashed; border-color:color-mix(in oklab, var(--prog) 50%, transparent)}
 
     /* Contact */
-    .contactShell{
-      border:1px solid var(--border);
-      background: color-mix(in oklab, var(--panel) 62%, transparent);
-      border-radius: calc(var(--radius) + 8px);
-      box-shadow: var(--shadow);
-      padding:26px;
-      display:grid;
-      grid-template-columns: 1fr 1fr;
-      gap:16px;
+    .contact{
+      padding:40px; border-radius:28px; text-align:center; position:relative; overflow:hidden;
+      background:
+        radial-gradient(600px 260px at 20% 0%, color-mix(in oklab, var(--accent) 16%, transparent), transparent 70%),
+        radial-gradient(600px 260px at 80% 100%, color-mix(in oklab, var(--accent2) 16%, transparent), transparent 70%),
+        var(--card);
+      border:1px solid var(--line2);
     }
-    .box{
-      border:1px solid var(--border);
-      background: color-mix(in oklab, var(--panel2) 68%, transparent);
-      border-radius: calc(var(--radius) + 10px);
-      padding:22px;
+    .contact .sub{margin-left:auto; margin-right:auto}
+    .contact .cta{justify-content:center}
+    .contact .small{margin-top:20px; font-size:14.5px; color:var(--muted)}
+    .contact .small a{text-decoration:none; border-bottom:1px solid var(--line2)}
+
+    footer{padding:28px 0 44px; color:var(--muted); font-size:13.5px}
+    footer .row{border-top:1px solid var(--line); padding-top:18px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
+
+    /* Reveal on scroll */
+    .js .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease}
+    .js .reveal.in{opacity:1; transform:none}
+
+    @media (max-width: 960px){
+      .heroGrid{grid-template-columns:1fr; gap:36px}
+      .hero{padding-top:36px}
+      .facts{grid-template-columns:1fr 1fr}
+      .nowGrid, .planGrid, .bgGrid{grid-template-columns:1fr}
+      .proj, .proj.big{grid-column:span 6}
+      .skillGrid{grid-template-columns:1fr 1fr}
     }
-    .box h3{margin:0 0 10px; font-size:16px}
-    .box p{margin:0; color:var(--muted)}
-
-    footer{padding:26px 0 44px; color:var(--muted); font-size:13px}
-
-    /* Responsive */
-    @media (max-width: 980px){
-      h1{font-size:44px}
-      .heroInner{grid-template-columns:1fr; gap:16px}
-      .skillsGrid{grid-template-columns:1fr}
-      .projGrid{grid-template-columns:1fr}
-      .contactShell{grid-template-columns:1fr}
-      .brand{min-width:auto}
+    @media (max-width: 620px){
+      .brand span.name{display:none}
+      .term{transform:none; max-width:340px}
+      .topbar{padding:8px 14px; gap:8px}
+      nav a{padding:12px 9px}
+      .skillGrid{grid-template-columns:1fr}
+      .contact{padding:28px 20px}
+      section{padding:42px 0}
+      .course{flex-direction:column; align-items:flex-start; gap:2px}
+      .phase{grid-template-columns:26px 1fr}
+      .phase small{grid-column:2}
     }
-
     @media (prefers-reduced-motion: reduce){
       html{scroll-behavior:auto}
-      .bubble, .pill, .btn{transition:none}
+      *, *::before, *::after{animation:none !important; transition:none !important}
+      .js .reveal{opacity:1; transform:none}
     }
   </style>
 </head>
 
 <body>
+  <div class="bgfx" aria-hidden="true">
+    <div class="grid"></div>
+    <div class="blob a"></div>
+    <div class="blob b"></div>
+  </div>
+
   <header>
     <div class="topbar">
-      <a class="brand" href="#top">
-        <div class="mark" aria-hidden="true"></div>
-        <div>
-          <strong>Edrees Hashem</strong>
-          <span>Computer Engineer</span>
-        </div>
+      <a class="brand" href="#top" aria-label="Edrees Hashem, to the top">
+        <span class="mark">EH</span>
+        <span class="name">Edrees Hashem</span>
       </a>
-
-      <div class="pillbar" aria-label="Navigation">
-        <a class="pill active" href="#about" data-pill>Get to know me</a>
-        <a class="pill" href="#skills" data-pill>Skills</a>
-        <a class="pill" href="#projects" data-pill>Recent projects</a>
-        <a class="pill" href="#contact" data-pill>Contact</a>
-        <button id="themeBtn" class="btn" type="button" aria-label="Toggle theme">🌙 Theme</button>
-      </div>
+      <nav aria-label="Sections">
+        <a href="#now" data-nav>Now</a>
+        <a href="#projects" data-nav>Projects</a>
+        <a href="#plans" data-nav>Plans</a>
+        <a href="#background" data-nav>Background</a>
+        <a href="#skills" data-nav>Skills</a>
+        <a href="#contact" data-nav>Contact</a>
+      </nav>
+      <button id="themeBtn" class="themeBtn" type="button" aria-label="Switch between dark and light">
+        <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 14.1A8.5 8.5 0 0 1 9.9 3.6a.75.75 0 0 0-.95-.93A10 10 0 1 0 21.33 15a.75.75 0 0 0-.93-.9Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
     </div>
   </header>
 
-  <main id="top" class="wrap">
+  <main id="top">
 
-    <!-- HERO / ABOUT -->
-    <section id="about" class="hero">
-      <div class="heroCard">
-        <div class="heroInner">
-          <div>
-            <p class="kicker">Portfolio</p>
-            <h1>Edrees Hashem</h1>
-            <p class="role">Computer Engineer</p>
-            <p class="lead">
-              I’m a structured and driven engineer with a background in computer engineering from Örebro University. I enjoy building practical software and solving real-world problems, with a strong interest in cybersecurity and systems engineering.
-            </p>
-
-            <div class="ctaRow">
-              <a class="btn primary" href="#projects">See projects</a>
-              <a class="btn" href="#skills">Skills</a>
-              <a class="btn" href="CV_URL" onclick="if(this.getAttribute('href')==='CV_URL'){alert('Replace CV_URL with your CV link or file.');return false;}">CV</a>
-            </div>
-
-            <div class="socialRow" aria-label="Social links">
-              <a class="iconBtn" href="GITHUB_URL" target="_blank" rel="noreferrer" aria-label="GitHub" onclick="if(this.getAttribute('href')==='GITHUB_URL'){alert('Replace GITHUB_URL with your GitHub profile link.');return false;}">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.75 5.74.75 12.2c0 5.16 3.34 9.54 7.97 11.08.58.11.79-.26.79-.57v-2.02c-3.24.73-3.92-1.61-3.92-1.61-.53-1.39-1.29-1.76-1.29-1.76-1.06-.75.08-.74.08-.74 1.17.08 1.78 1.25 1.78 1.25 1.04 1.84 2.73 1.31 3.4 1 .11-.78.41-1.31.74-1.61-2.59-.3-5.32-1.34-5.32-5.97 0-1.32.46-2.4 1.22-3.25-.12-.3-.53-1.53.12-3.19 0 0 1-.33 3.28 1.24a11.1 11.1 0 0 1 2.99-.41c1.01 0 2.03.14 2.99.41 2.28-1.57 3.27-1.24 3.27-1.24.65 1.66.24 2.89.12 3.19.76.85 1.22 1.93 1.22 3.25 0 4.64-2.74 5.67-5.35 5.97.42.38.8 1.13.8 2.27v3.36c0 .31.21.69.8.57 4.63-1.54 7.96-5.92 7.96-11.08C23.25 5.74 18.27.5 12 .5Z"/></svg>
-              </a>
-              <a class="iconBtn" href="mailto:edrees02@hotmail.se" aria-label="Email">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5L4 8V6l8 5 8-5v2Z"/></svg>
-              </a>
-              <a class="iconBtn" href="https://www.linkedin.com/in/edrees-hashem-a69a10268/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9h4v12H3V9Zm7 0h3.8v1.64h.05c.53-1 1.82-2.06 3.75-2.06C21 8.58 22 10.4 22 13.3V21h-4v-6.76c0-1.61-.03-3.68-2.24-3.68-2.24 0-2.58 1.75-2.58 3.56V21h-4V9Z"/></svg>
-              </a>
-            </div>
+    <!-- HERO -->
+    <div class="wrap hero">
+      <div class="heroGrid">
+        <div>
+          <div class="hello"><i></i>Master's student in cybersecurity</div>
+          <h1>Hi, I'm <span class="grad">Edrees Hashem.</span></h1>
+          <p class="lead">
+            I'm a <b>computer engineer</b> from Örebro University and I now study a
+            <b>master's in cybersecurity</b> at Mälardalen University. I like to build things that
+            people really use, and I'm learning how to keep them safe.
+          </p>
+          <div class="cta">
+            <a class="btn primary" href="#projects">See my projects</a>
+            <a class="btn" href="https://github.com/Edrees7558" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.75 5.74.75 12.2c0 5.16 3.34 9.54 7.97 11.08.58.11.79-.26.79-.57v-2.02c-3.24.73-3.92-1.61-3.92-1.61-.53-1.39-1.29-1.76-1.29-1.76-1.06-.75.08-.74.08-.74 1.17.08 1.78 1.25 1.78 1.25 1.04 1.84 2.73 1.31 3.4 1 .11-.78.41-1.31.74-1.61-2.59-.3-5.32-1.34-5.32-5.97 0-1.32.46-2.4 1.22-3.25-.12-.3-.53-1.53.12-3.19 0 0 1-.33 3.28 1.24a11.1 11.1 0 0 1 2.99-.41c1.01 0 2.03.14 2.99.41 2.28-1.57 3.27-1.24 3.27-1.24.65 1.66.24 2.89.12 3.19.76.85 1.22 1.93 1.22 3.25 0 4.64-2.74 5.67-5.35 5.97.42.38.8 1.13.8 2.27v3.36c0 .31.21.69.8.57 4.63-1.54 7.96-5.92 7.96-11.08C23.25 5.74 18.27.5 12 .5Z"/></svg>
+              GitHub
+            </a>
+            <a class="btn" href="https://www.linkedin.com/in/edrees-hashem-a69a10268/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9h4v12H3V9Zm7 0h3.8v1.64h.05c.53-1 1.82-2.06 3.75-2.06C21 8.58 22 10.4 22 13.3V21h-4v-6.76c0-1.61-.03-3.68-2.24-3.68-2.24 0-2.58 1.75-2.58 3.56V21h-4V9Z"/></svg>
+              LinkedIn
+            </a>
           </div>
+        </div>
 
-          <div class="avatarWrap">
-            <div class="avatar" role="img" aria-label="Portrait of Edrees Hashem"></div>
+        <div class="heroSide">
+          <div class="photo"><img src="EdreesCVBILD.png" alt="Portrait of Edrees Hashem" width="1024" height="1024" /></div>
+          <div class="term" aria-hidden="true">
+            <div class="termBar"><i></i><i></i><i></i><span>edrees@lab: ~</span></div>
+            <div class="termBody" id="term"></div>
           </div>
         </div>
       </div>
-    </section>
 
+      <div class="facts">
+        <div class="fact reveal"><strong>BSc + MSc</strong><span>Computer engineering degree done, cybersecurity master's ongoing</span></div>
+        <div class="fact reveal"><strong>3 years</strong><span>Working with IT operations and support</span></div>
+        <div class="fact reveal"><strong>250</strong><span>Players at the same time in my Roblox game, at its peak</span></div>
+        <div class="fact reveal"><strong>3 languages</strong><span>Swedish, English and Arabic, all fluent</span></div>
+      </div>
+    </div>
 
-    <!-- SKILLS -->
-    <section id="skills">
-      <h2 class="title">Skills and strengths</h2>
-      <p class="subtitle">A mix of technical foundations, applied problem-solving and people-focused strengths.</p>
+    <!-- NOW -->
+    <section id="now">
+      <div class="wrap">
+        <div class="head reveal">
+          <p class="eyebrow">01 / Now</p>
+          <h2>What I'm doing right now</h2>
+          <p class="sub">Two things run side by side: the master's programme, and my own study plan where I learn the practical side with real tools.</p>
+        </div>
 
-      <div class="skillsShell">
-        <div id="skillsGrid" class="skillsGrid" aria-label="Skills categories">
-          <!-- populated by JS -->
+        <div class="nowGrid">
+          <article class="card reveal">
+            <div class="cardTop">
+              <h3>Master's in Cybersecurity</h3>
+              <span class="status prog">In progress</span>
+            </div>
+            <p>Mälardalen University (MDU), 120 credits, 2026 to 2028.</p>
+            <div class="courses">
+              <div class="course"><span>Cybersecurity Fundamentals, Industrial IoT Security, Research Methods</span><small>Autumn 2026</small></div>
+              <div class="course"><span>Network Security, Cryptography</span><small>Spring 2027</small></div>
+              <div class="course"><span>Cybersecurity Management, Functional Safety and Cybersecurity</span><small>Spring 2027</small></div>
+              <div class="course"><span>Web App Penetration Testing, Ethical Hacking, AI Cybersecurity, IT Law</span><small>Autumn 2027</small></div>
+              <div class="course"><span>Master's thesis</span><small>Spring 2028</small></div>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="cardTop">
+              <h3>My own cybersecurity study plan</h3>
+              <span class="status prog">Just started</span>
+            </div>
+            <p>Next to school I work through the whole <a href="https://roadmap.sh/cyber-security" target="_blank" rel="noopener">roadmap.sh cyber security roadmap</a>, from zero, with hands-on labs. I started in December 2026 and I'm on the first step.</p>
+            <div class="phases">
+              <div class="phase on"><span class="n">0</span><span>Build my own lab with virtual machines</span><small>Dec 2026</small></div>
+              <div class="phase"><span class="n">1</span><span>Linux and the command line</span><small>Dec to Jan</small></div>
+              <div class="phase"><span class="n">2</span><span>Networking, hands-on</span><small>Jan to Mar 2027</small></div>
+              <div class="phase"><span class="n">3</span><span>Python, every week</span><small>From Jan 2027</small></div>
+              <div class="phase"><span class="n">4</span><span>Security core and cryptography</span><small>Mar to Apr 2027</small></div>
+              <div class="phase"><span class="n">5</span><span>Blue team: defending</span><small>Apr to Jun 2027</small></div>
+              <div class="phase"><span class="n">6</span><span>Cloud and web</span><small>Summer 2027</small></div>
+              <div class="phase"><span class="n">7</span><span>Red team: attacking</span><small>Autumn 2027</small></div>
+              <div class="phase"><span class="n">8</span><span>Sharpen and pick a direction</span><small>Spring 2028</small></div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
-
 
     <!-- PROJECTS -->
     <section id="projects">
-      <h2 class="title">Recent projects</h2>
-      <p class="subtitle">A snapshot of selected work and technical projects.</p>
+      <div class="wrap">
+        <div class="head reveal">
+          <p class="eyebrow">02 / Projects</p>
+          <h2>Things I have built</h2>
+          <p class="sub">My own projects, one paid job, and work from my studies.</p>
+        </div>
 
-      <div class="projShell">
-        <div id="projGrid" class="projGrid" aria-label="Project list"></div>
+        <div class="projGrid">
+          <article class="card proj big reveal" style="--g1:var(--accent);--g2:var(--accent3)">
+            <div class="cardTop">
+              <div><p class="kind">Own project, 2026</p><h3>Sleevad</h3></div>
+              <span class="status done">Finished, not launched</span>
+            </div>
+            <p>A marketplace for Pokémon and other trading cards. The card is checked before the buyer gets it, so both sides can trust the deal.</p>
+            <ul>
+              <li>Payments between buyers and sellers with Stripe Connect</li>
+              <li>Login with SMS code and BankID</li>
+              <li>Automated tests</li>
+              <li>Built with AI tools. I did the requirements, design, decisions and testing</li>
+            </ul>
+            <div class="tags"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Postgres</span><span class="tag">Stripe Connect</span><span class="tag">BankID</span></div>
+          </article>
+
+          <article class="card proj big reveal" style="--g1:var(--accent3);--g2:var(--accent2)">
+            <div class="cardTop">
+              <div><p class="kind">Two Peaks Studio (my solo studio), 2026</p><h3>Christmas Land Tycoon</h3></div>
+              <span class="status live">Published</span>
+            </div>
+            <p>A Roblox game that I designed and published myself. At its peak <span class="num">250 players</span> were in the game at the same time.</p>
+            <ul>
+              <li>An in-game economy</li>
+              <li>Trading between players</li>
+              <li>Player progress saved between sessions</li>
+            </ul>
+            <a class="plink" href="https://www.roblox.com/games/124877171708498" target="_blank" rel="noopener">Open on Roblox
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <div class="tags"><span class="tag">Roblox Studio</span><span class="tag">Luau</span><span class="tag">Game design</span></div>
+          </article>
+
+          <article class="card proj reveal" style="--g1:var(--prog);--g2:var(--accent)">
+            <div class="cardTop">
+              <div><p class="kind">Paid job via Evolv Solutions, Nov 2026</p><h3>Nordic Bilservice</h3></div>
+              <span class="status done">Delivered</span>
+            </div>
+            <p>A website for a car workshop in Eskilstuna, from the first requirements to the finished site. It has a page per service, online booking, and an admin area where the workshop handles its bookings.</p>
+            <div class="tags"><span class="tag">Next.js</span><span class="tag">Supabase</span><span class="tag">Booking system</span></div>
+          </article>
+
+          <article class="card proj reveal" style="--g1:var(--accent2);--g2:var(--accent3)">
+            <div class="cardTop">
+              <div><p class="kind">Bachelor thesis, Örebro University, 2026</p><h3>Explainable ML for darknet traffic</h3></div>
+              <span class="status done">Finished</span>
+            </div>
+            <p>I repeated a published study that uses machine learning to tell Tor and VPN traffic from normal traffic. Then I added more ways to explain why the models decide as they do.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">LightGBM</span><span class="tag">SHAP</span><span class="tag">LIME</span></div>
+          </article>
+
+          <article class="card proj reveal" style="--g1:var(--accent);--g2:var(--accent2)">
+            <div class="cardTop">
+              <div><p class="kind">Master's course, team of two, 2026</p><h3>Secure small office network</h3></div>
+              <span class="status done">Finished</span>
+            </div>
+            <p>We designed and built an office network in Cisco Packet Tracer, and tested which traffic gets through and which gets blocked, before and after the security was added.</p>
+            <div class="tags"><span class="tag">VLAN</span><span class="tag">ACL</span><span class="tag">SSH</span><span class="tag">DHCP</span><span class="tag">Port security</span></div>
+          </article>
+
+          <article class="card proj big reveal" style="--g1:var(--accent3);--g2:var(--accent)">
+            <div class="cardTop">
+              <div><p class="kind">Master's course lab, 2026</p><h3>Attack and forensics lab on a Raspberry Pi</h3></div>
+              <span class="status done">Finished</span>
+            </div>
+            <p>A lab on a Raspberry Pi with an IoT sensor. I scanned it with nmap, sent in fake sensor data, and then traced the attack in the system logs.</p>
+            <div class="tags"><span class="tag">nmap</span><span class="tag">Raspberry Pi</span><span class="tag">IoT</span><span class="tag">Log analysis</span></div>
+          </article>
+
+          <article class="card proj big reveal" style="--g1:var(--accent2);--g2:var(--prog)">
+            <div class="cardTop">
+              <div><p class="kind">Master's course, 2026</p><h3>Threat modelling for industrial systems</h3></div>
+              <span class="status done">Finished</span>
+            </div>
+            <p>An attack tree for an industrial system that is controlled from a distance, and an analysis of a known weakness in industrial equipment (CVE-2015-5374).</p>
+            <div class="tags"><span class="tag">Attack trees</span><span class="tag">Industrial security</span><span class="tag">CVE analysis</span></div>
+          </article>
+        </div>
       </div>
     </section>
 
+    <!-- PLANS -->
+    <section id="plans">
+      <div class="wrap">
+        <div class="head reveal">
+          <p class="eyebrow">03 / Plans</p>
+          <h2>What I plan to build</h2>
+          <p class="sub">My study plan has ten bigger projects. I picked them by reading what job ads for a first security job ask for. Each one will get its own public repo on GitHub.</p>
+        </div>
+
+        <div class="note reveal">
+          <span class="status plan">Planned</span>
+          <span><b>None of these are built yet.</b> This is my plan for 2027. I will update this page as each one gets done.</span>
+        </div>
+
+        <div class="planGrid">
+          <article class="card plan main reveal">
+            <span class="no">03</span>
+            <div>
+              <h3>Home SOC with a SIEM (the main one)</h3>
+              <p>A small security operations center at home. A SIEM collects logs from a Windows and a Linux machine. I attack them from Kali Linux, watch the alarms come in, write my own alarm rules, and send the serious alarms to my phone.</p>
+              <div class="meta"><span class="when">Apr to May 2027</span><span class="tag">Wazuh</span><span class="tag">Sysmon</span><span class="tag">MITRE ATT&amp;CK</span><span class="tag">Kali Linux</span></div>
+            </div>
+          </article>
+
+          <article class="card plan reveal"><span class="no">01</span><div>
+            <h3>Network check of my own lab</h3>
+            <p>Find every machine and open port in my lab, read the traffic, and close what should not be open.</p>
+            <div class="meta"><span class="when">Feb to Mar 2027</span><span class="tag">nmap</span><span class="tag">Wireshark</span></div>
+          </div></article>
+
+          <article class="card plan reveal"><span class="no">02</span><div>
+            <h3>My first alert script</h3>
+            <p>A Python program that finds password guessing attacks in a login log and sends an alarm to my phone.</p>
+            <div class="meta"><span class="when">Mar to Apr 2027</span><span class="tag">Python</span><span class="tag">Hydra</span></div>
+          </div></article>
+
+          <article class="card plan reveal"><span class="no">04</span><div>
+            <h3>Network alarm with an IDS</h3>
+            <p>A system that watches the traffic in my lab, with rules I write myself, connected to the home SOC.</p>
+            <div class="meta"><span class="when">May 2027</span><span class="tag">Suricata</span><span class="tag">Zeek</span></div>
+          </div></article>
+
+          <article class="card plan reveal"><span class="no">05</span><div>
+            <h3>My detection rule library</h3>
+            <p>About ten detection rules, each tested against a real attack method, made to work in Splunk and Microsoft Sentinel.</p>
+            <div class="meta"><span class="when">May to Jun 2027</span><span class="tag">Sigma</span><span class="tag">Splunk</span><span class="tag">KQL</span></div>
+          </div></article>
+
+          <article class="card plan reveal"><span class="no">06</span><div>
+            <h3>Incident report</h3>
+            <p>Investigate a "hacked" machine with no step by step help, and write up what happened like an analyst would.</p>
+            <div class="meta"><span class="when">Jun 2027</span><span class="tag">Forensics</span><span class="tag">Report writing</span></div>
+          </div></article>
+
+          <article class="card plan reveal"><span class="no">07</span><div>
+            <h3>Weak spot scanner pipeline</h3>
+            <p>Scan my lab for known weak spots, and rank what to fix first with my own Python tool.</p>
+            <div class="meta"><span class="when">Summer 2027</span><span class="tag">OpenVAS</span><span class="tag">Python</span><span class="tag">CVSS</span></div>
+          </div></article>
+
+          <article class="card plan reveal"><span class="no">08</span><div>
+            <h3>Safe cloud setup with automatic checks</h3>
+            <p>A small cloud setup written as code, with security checks that stop unsafe changes by themselves.</p>
+            <div class="meta"><span class="when">Summer 2027</span><span class="tag">Terraform</span><span class="tag">GitHub Actions</span></div>
+          </div></article>
+
+          <article class="card plan reveal"><span class="no">09</span><div>
+            <h3>Penetration test report</h3>
+            <p>A full test of a practice machine and a practice website, with a report like the ones customers pay for.</p>
+            <div class="meta"><span class="when">Autumn 2027</span><span class="tag">Burp Suite</span><span class="tag">Metasploit</span></div>
+          </div></article>
+
+          <article class="card plan reveal"><span class="no">10</span><div>
+            <h3>Attack my own SOC and fix the gaps</h3>
+            <p>Attack the home SOC with what I learned, see what my alarms missed, and write new rules until they catch it.</p>
+            <div class="meta"><span class="when">Late 2027</span><span class="tag">Purple team</span></div>
+          </div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BACKGROUND -->
+    <section id="background">
+      <div class="wrap">
+        <div class="head reveal">
+          <p class="eyebrow">04 / Background</p>
+          <h2>Education and work</h2>
+        </div>
+
+        <div class="bgGrid">
+          <div class="reveal">
+            <h3 class="colTitle">Education</h3>
+            <div class="tl">
+              <div class="tlItem">
+                <p class="when">2026 to 2028, ongoing</p>
+                <h3>Master's programme in Cybersecurity, 120 credits</h3>
+                <p class="where">Mälardalen University (MDU)</p>
+              </div>
+              <div class="tlItem">
+                <p class="when">2022 to 2026</p>
+                <h3>Bachelor of Science in Engineering, Computer Engineering, 180 credits</h3>
+                <p class="where">Örebro University (Högskoleingenjör i datateknik)</p>
+                <p class="d">Courses like object-oriented programming, data structures and algorithms, real-time programming, computer networks, distributed systems, databases, machine learning and AI.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal">
+            <h3 class="colTitle">Work</h3>
+            <div class="tl">
+              <div class="tlItem">
+                <p class="when">November 2026</p>
+                <h3>Web developer (assignment)</h3>
+                <p class="where">Evolv Solutions</p>
+                <p class="d">Made the website for the car workshop Nordic Bilservice.</p>
+              </div>
+              <div class="tlItem">
+                <p class="when">2026</p>
+                <h3>Security guard</h3>
+                <p class="where">Avarn Security</p>
+                <p class="d">Guard at a data center.</p>
+              </div>
+              <div class="tlItem">
+                <p class="when">2023 to 2026</p>
+                <h3>IT operations technician</h3>
+                <p class="where">Megaloop AB</p>
+                <p class="d">Watched servers, services and networks, fixed problems with connection and performance, helped with updates and documentation, and gave support to users.</p>
+              </div>
+              <div class="tlItem">
+                <p class="when">2021 to 2022</p>
+                <h3>Customer service and sales</h3>
+                <p class="where">Transcom AB (Tele2)</p>
+                <p class="d">Phone support, also for technical questions, and sales of telecom services.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="wrap">
+        <div class="head reveal">
+          <p class="eyebrow">05 / Skills</p>
+          <h2>What I work with</h2>
+        </div>
+
+        <div class="skillGrid">
+          <div class="card skill reveal"><h3>Programming</h3><div class="tags"><span class="tag">C</span><span class="tag">C++</span><span class="tag">C#</span><span class="tag">Python</span></div></div>
+          <div class="card skill reveal"><h3>Web and databases</h3><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">SQL</span><span class="tag">Postgres</span></div></div>
+          <div class="card skill reveal"><h3>Networks and security</h3><div class="tags"><span class="tag">TCP/IP</span><span class="tag">DNS</span><span class="tag">VLAN</span><span class="tag">ACL</span><span class="tag">SSH</span><span class="tag">Firewalls</span><span class="tag">Threat modelling</span><span class="tag">nmap</span></div></div>
+          <div class="card skill reveal"><h3>Machine learning</h3><div class="tags"><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">LightGBM</span><span class="tag">SHAP</span><span class="tag">LIME</span></div></div>
+          <div class="card skill reveal"><h3>Tools</h3><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Linux (basics)</span><span class="tag">Cisco Packet Tracer</span><span class="tag">Roblox Studio</span><span class="tag">AI tools</span></div></div>
+          <div class="card skill learn reveal"><h3>Learning next</h3><div class="tags"><span class="tag">Linux</span><span class="tag">Bash</span><span class="tag">More Python</span><span class="tag">Wireshark</span><span class="tag">SIEM</span><span class="tag">Cloud</span></div></div>
+        </div>
+      </div>
+    </section>
 
     <!-- CONTACT -->
     <section id="contact">
-      <h2 class="title">Contact</h2>
-      <p class="subtitle">Let’s talk.</p>
-
-      <div class="contactShell">
-        <div class="box">
-          <h3>Contact info</h3>
-          <p>
-            Email: <a href="mailto:edrees02@hotmail.se">edrees02@hotmail.se</a><br />
-            Phone: <a href="tel:+46703292069">+46 70 329 20 69</a><br />
-            Location: Eskilstuna / Örebro
-          </p>
-          <div class="ctaRow" style="margin-top:14px">
-            <a class="btn primary" href="mailto:edrees02@hotmail.se?subject=Portfolio%20contact">Send email</a>
-            <a class="btn" href="https://www.linkedin.com/in/edrees-hashem-a69a10268/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <div class="wrap">
+        <div class="contact reveal">
+          <p class="eyebrow">06 / Contact</p>
+          <h2>Want to get in touch?</h2>
+          <p class="sub">I want to work with software where security and reliability matter. Email works best.</p>
+          <div class="cta">
+            <a class="btn primary" href="mailto:edrees02@hotmail.se?subject=Hi%20Edrees">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
+              Send an email
+            </a>
+            <a class="btn" href="https://www.linkedin.com/in/edrees-hashem-a69a10268/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn" href="https://github.com/Edrees7558" target="_blank" rel="noopener">GitHub</a>
           </div>
-        </div>
-
-        <div class="box">
-          <h3>Quick message</h3>
-          <p style="margin-bottom:12px">This form opens your email app with a pre-filled message.</p>
-          <form id="mailForm">
-            <label style="display:block; font-size:12px; color:var(--muted); margin-bottom:6px">Subject</label>
-            <input id="subject" type="text" value="Hi Edrees — portfolio" style="width:100%; padding:12px 12px; border-radius:14px; border:1px solid var(--border); background: color-mix(in oklab, var(--panel) 70%, transparent); color:var(--text); outline:none;" />
-            <label style="display:block; font-size:12px; color:var(--muted); margin:12px 0 6px">Message</label>
-            <textarea id="message" rows="5" style="width:100%; padding:12px 12px; border-radius:14px; border:1px solid var(--border); background: color-mix(in oklab, var(--panel) 70%, transparent); color:var(--text); outline:none; resize:vertical;">Hi Edrees! I saw your portfolio and would like to connect.</textarea>
-            <div class="ctaRow" style="margin-top:12px">
-              <button class="btn primary" type="submit">Open email</button>
-              <button class="btn" type="button" id="copyBtn">Copy text</button>
-            </div>
-          </form>
+          <p class="small">
+            <a href="mailto:edrees02@hotmail.se">edrees02@hotmail.se</a> &nbsp;·&nbsp;
+            <a href="tel:+46703292069">+46 70 329 20 69</a> &nbsp;·&nbsp; Eskilstuna, Sweden
+          </p>
         </div>
       </div>
     </section>
 
     <footer>
-      <div style="border-top:1px solid var(--border); padding-top:16px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap">
-        <span>© <span id="year"></span> Edrees Hashem</span>
-        <span>Built as a single-file portfolio • HTML/CSS/JS</span>
+      <div class="wrap">
+        <div class="row">
+          <span>© <span id="year">2026</span> Edrees Hashem</span>
+          <span>Last updated December 2026</span>
+        </div>
       </div>
     </footer>
   </main>
 
   <script>
-    // Theme toggle
-    const themeBtn = document.getElementById('themeBtn');
-    const root = document.documentElement;
-    const saved = localStorage.getItem('theme');
-    if(saved){ root.setAttribute('data-theme', saved); themeBtn.textContent = saved === 'light' ? '☀️ Theme' : '🌙 Theme'; }
+    document.documentElement.classList.add('js');
+    var root = document.documentElement;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    themeBtn.addEventListener('click', () => {
-      const next = root.getAttribute('data-theme') === 'light' ? '' : 'light';
-      if(next) root.setAttribute('data-theme', next); else root.removeAttribute('data-theme');
-      localStorage.setItem('theme', next || '');
-      themeBtn.textContent = next === 'light' ? '☀️ Theme' : '🌙 Theme';
+    // Theme switch
+    document.getElementById('themeBtn').addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
     });
 
-    // Active pill on scroll
-    const pills = [...document.querySelectorAll('[data-pill]')];
-    const sections = pills.map(p => document.querySelector(p.getAttribute('href'))).filter(Boolean);
-
-    const io = new IntersectionObserver((entries)=>{
-      entries.forEach(e=>{
-        if(e.isIntersecting){
-          pills.forEach(p=>p.classList.remove('active'));
-          const match = pills.find(p => p.getAttribute('href') === '#' + e.target.id);
-          if(match) match.classList.add('active');
-        }
-      })
-    }, {rootMargin: '-45% 0px -50% 0px', threshold: 0.01});
-
-    sections.forEach(s => io.observe(s));
-
-    // Skills data
-    const SKILLS = {
-      programming: {
-        title: 'Programming & Technical Skills',
-        items: ['Python', 'C / C++', 'C#', 'JavaScript', 'SQL', 'HTML & CSS', 'Git', 'Microsoft Office'],
-      },
-      ai: {
-        title: 'AI, Data & Software Engineering',
-        items: [
-          'Machine learning and data analysis fundamentals with Python and common libraries',
-          'Data preparation, feature handling, model evaluation and structured experimentation',
-          'Software engineering foundations including problem-solving, debugging and maintainable code',
-          'Database and backend fundamentals such as working with SQL, data structures and system logic',
-          'Comfortable learning new tools and applying technical concepts across different domains'
-        ]
-      },
-      personal: {
-        title: 'Personal & Professional Skills',
-        items: [
-          'Clear communication & explanations',
-          'Analytical thinking & problem-solving',
-          'Structured work and attention to detail',
-          'Team collaboration & ownership',
-          'Customer-focused mindset (service & sales experience)'
-        ]
-      }
-    };
-
-    // Render skills like the reference: circles + one expanded card
-    const skillsGrid = document.getElementById('skillsGrid');
-
-    function bubble(key){
-      const div = document.createElement('div');
-      div.className = 'bubble';
-      div.setAttribute('data-key', key);
-      div.innerHTML = `
-        <div class="cap">Category</div>
-        <h3>${SKILLS[key].title}</h3>
-      `;
-      div.addEventListener('click', ()=> setActiveSkill(key));
-      return div;
-    }
-
-    function card(key){
-      const div = document.createElement('div');
-      div.className = 'skillCard';
-      const lis = SKILLS[key].items.map(x => `<li>${x}</li>`).join('');
-      div.innerHTML = `
-        <div class="cap">Category</div>
-        <h3>${SKILLS[key].title}</h3>
-        <ul>${lis}</ul>
-      `;
-      return div;
-    }
-
-    // desktop layout: [bubble] [card] [bubble] (like screenshots)
-    // mobile layout: stack cards
-    let activeSkill = 'ai';
-
-    function setActiveSkill(key){
-      activeSkill = key;
-      paintSkills();
-    }
-
-    function paintSkills(){
-      skillsGrid.innerHTML = '';
-      const keys = ['programming','ai','personal'];
-      const isMobile = window.matchMedia('(max-width: 980px)').matches;
-
-      if(isMobile){
-        keys.forEach(k => skillsGrid.appendChild(card(k)));
-        return;
-      }
-
-      keys.forEach(k => {
-        if(k === activeSkill) skillsGrid.appendChild(card(k));
-        else skillsGrid.appendChild(bubble(k));
+    // Mark the section you are in, in the menu
+    var links = [].slice.call(document.querySelectorAll('[data-nav]'));
+    if ('IntersectionObserver' in window) {
+      var navIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          links.forEach(function (l) {
+            l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id);
+          });
+        });
+      }, { rootMargin: '-40% 0px -55% 0px' });
+      links.forEach(function (l) {
+        var s = document.querySelector(l.getAttribute('href'));
+        if (s) navIO.observe(s);
       });
 
-      // reorder to keep expanded in the middle
-      const nodes = [...skillsGrid.children];
-      const cardNode = nodes.find(n => n.classList.contains('skillCard'));
-      const bubbles = nodes.filter(n => n.classList.contains('bubble'));
-      skillsGrid.innerHTML = '';
-      skillsGrid.appendChild(bubbles[0]);
-      skillsGrid.appendChild(cardNode);
-      skillsGrid.appendChild(bubbles[1]);
+      // Fade things in when they scroll into view
+      var revIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); revIO.unobserve(e.target); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.reveal').forEach(function (el) { revIO.observe(el); });
+    } else {
+      document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
     }
 
-    window.addEventListener('resize', paintSkills);
-    paintSkills();
-
-    // Projects data
-    const PROJECTS = {
-      recent: [
-        {
-          k: 'THESIS • CYBERSECURITY',
-          title: 'ML-based darknet traffic analysis (Bachelor thesis)',
-          desc: 'Investigated machine learning methods for Tor/VPN traffic classification and built reproducible pipelines for evaluation and analysis.',
-          tags: ['Python','scikit-learn','XGBoost','LightGBM','Data Analysis','Cybersecurity'],
-          bullets: [
-            'Reproduced dataset preprocessing and evaluation workflows for Tor/VPN traffic.',
-            'Designed deterministic training/testing splits and consistent metric tracking.',
-            'Analyzed feature importance and model behavior towards robust detection.'
-          ],
-          links: [
-            {label:'Report / PDF', href:'THESIS_URL'}
-          ]
-        },
-        {
-          k: 'SOFTWARE • DATA',
-          title: 'Portfolio website (this site)',
-          desc: 'A clean single-file portfolio you can host on GitHub Pages. Built to be easy to edit and expand with more projects.',
-          tags: ['HTML','CSS','JavaScript','Responsive'],
-          bullets: ['Single-file setup', 'Theme toggle + smooth navigation', 'Skills UI inspired by the reference design'],
-          links: []
-        }
-      ]
-    };
-
-    const projGrid = document.getElementById('projGrid');
-
-    function renderProjects(){
-      projGrid.innerHTML = '';
-      PROJECTS.recent.forEach(p => {
-        const el = document.createElement('article');
-        el.className = 'proj';
-
-        const tags = p.tags.map(t => `<span class="tag">${t}</span>`).join('');
-        const bullets = p.bullets.map(b => `<li>${b}</li>`).join('');
-        const actions = (p.links || []).map(l => {
-          const needsReplace = ['GITHUB_URL','THESIS_URL','CV_URL'].includes(l.href);
-          const onclick = needsReplace ? "alert('Replace placeholder links (THESIS_URL / GITHUB_URL / etc.) in the HTML.'); return false;" : "";
-          return `<a class="btn" href="${l.href}" target="_blank" rel="noreferrer" onclick=\"${onclick}\">${l.label}</a>`;
-        }).join('');
-
-        el.innerHTML = `
-          <p class="k">${p.k}</p>
-          <h3>${p.title}</h3>
-          <p>${p.desc}</p>
-          <div class="tags">${tags}</div>
-          <ul class="bullets">${bullets}</ul>
-          ${actions ? `<div class="projActions">${actions}</div>` : ''}
-        `;
-
-        projGrid.appendChild(el);
-      });
+    // Small typing effect in the terminal card
+    var LINES = [
+      ['p', '$ whoami'],
+      ['o', 'edrees hashem, computer engineer'],
+      ['p', '$ cat now.txt'],
+      ['o', "master's in cybersecurity at MDU"],
+      ['o', 'self-study: step 0, building my lab'],
+      ['p', '$ ls plans/'],
+      ['o', 'home-soc/  ids-rules/  pentest-report/']
+    ];
+    var term = document.getElementById('term');
+    function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+    function paint(done, partial) {
+      var html = '';
+      for (var i = 0; i < done; i++) html += '<span class="' + LINES[i][0] + '">' + esc(LINES[i][1]) + '</span>\n';
+      if (partial !== null) html += '<span class="p">' + esc(partial) + '</span>';
+      else if (done >= LINES.length) html += '<span class="p">$ </span>';
+      term.innerHTML = html + '<span class="cursor"></span>';
+    }
+    if (reduce) {
+      paint(LINES.length, null);
+    } else {
+      var li = 0, ci = 0;
+      (function step() {
+        if (li >= LINES.length) { paint(li, null); return; }
+        if (LINES[li][0] === 'o') { li++; paint(li, null); setTimeout(step, 220); return; }
+        ci++;
+        paint(li, LINES[li][1].slice(0, ci));
+        if (ci >= LINES[li][1].length) { li++; ci = 0; setTimeout(step, 380); }
+        else setTimeout(step, 55);
+      })();
     }
 
-    renderProjects();
-
-    // Contact helpers
-    document.getElementById('mailForm').addEventListener('submit', (e)=>{
-      e.preventDefault();
-      const subject = encodeURIComponent(document.getElementById('subject').value || 'Hello');
-      const body = encodeURIComponent(document.getElementById('message').value || '');
-      window.location.href = `mailto:edrees02@hotmail.se?subject=${subject}&body=${body}`;
-    });
-
-    document.getElementById('copyBtn').addEventListener('click', async ()=>{
-      const text = `${document.getElementById('subject').value}\n\n${document.getElementById('message').value}`;
-      try{ await navigator.clipboard.writeText(text); alert('Copied!'); }
-      catch{ alert('Copy failed — you can select and copy the text manually.'); }
-    });
-
-    // Footer year
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
